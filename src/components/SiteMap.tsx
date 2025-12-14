@@ -107,8 +107,6 @@ export function SiteMap({ zones, onZoneSelect }: SiteMapProps) {
               const pos = zonePositions[index];
               const isHovered = hoveredZone === zone.id;
               const isSelected = selectedZone?.id === zone.id;
-              const colors = statusColors[zone.status];
-
               return (
                 <g
                   key={zone.id}
