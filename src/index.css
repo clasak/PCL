@@ -1,0 +1,183 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* PCL Solar Dashboard Global Styles */
+
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-pcl-gray-50 text-pcl-gray-800;
+  }
+}
+
+@layer components {
+  /* Dashboard Card Component */
+  .dashboard-card {
+    @apply bg-white rounded-lg shadow-card border border-pcl-gray-100;
+    @apply transition-shadow duration-200;
+  }
+
+  .dashboard-card:hover {
+    @apply shadow-card-hover;
+  }
+
+  /* KPI Card Styles */
+  .kpi-card {
+    @apply dashboard-card p-4 flex flex-col;
+  }
+
+  .kpi-value {
+    @apply text-2xl font-bold text-pcl-blue-500;
+  }
+
+  .kpi-label {
+    @apply text-xs font-medium text-pcl-gray-500 uppercase tracking-wide;
+  }
+
+  .kpi-trend-up {
+    @apply text-status-green;
+  }
+
+  .kpi-trend-down {
+    @apply text-status-red;
+  }
+
+  /* Status Indicator Dots */
+  .status-dot {
+    @apply w-2.5 h-2.5 rounded-full;
+  }
+
+  .status-dot-green {
+    @apply bg-status-green;
+  }
+
+  .status-dot-amber {
+    @apply bg-status-amber;
+  }
+
+  .status-dot-red {
+    @apply bg-status-red;
+  }
+
+  /* Zone Status Colors */
+  .zone-green {
+    @apply fill-status-green/20 stroke-status-green;
+  }
+
+  .zone-amber {
+    @apply fill-status-amber/20 stroke-status-amber;
+  }
+
+  .zone-red {
+    @apply fill-status-red/20 stroke-status-red;
+  }
+
+  /* PCL Header Gradient */
+  .pcl-header-gradient {
+    background: linear-gradient(135deg, #003366 0%, #004080 50%, #003366 100%);
+  }
+
+  /* Solar Panel Grid Pattern Background */
+  .solar-grid-pattern {
+    background-image:
+      linear-gradient(to right, rgba(0,51,102,0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(0,51,102,0.03) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  /* Subtle Yellow Accent Bar */
+  .pcl-accent-bar {
+    @apply h-1 bg-pcl-yellow-500;
+  }
+
+  /* Chart Container */
+  .chart-container {
+    @apply dashboard-card p-4;
+  }
+
+  .chart-title {
+    @apply text-sm font-semibold text-pcl-gray-700 mb-3;
+  }
+
+  /* Alert Badge */
+  .alert-badge {
+    @apply inline-flex items-center px-2 py-0.5 rounded text-xs font-medium;
+  }
+
+  .alert-badge-critical {
+    @apply bg-status-red/10 text-status-red;
+  }
+
+  .alert-badge-warning {
+    @apply bg-status-amber/10 text-status-amber;
+  }
+
+  .alert-badge-info {
+    @apply bg-pcl-blue-100 text-pcl-blue-600;
+  }
+
+  /* Progress Bar */
+  .progress-bar {
+    @apply h-2 bg-pcl-gray-200 rounded-full overflow-hidden;
+  }
+
+  .progress-bar-fill {
+    @apply h-full rounded-full transition-all duration-500;
+  }
+
+  .progress-bar-fill-green {
+    @apply bg-status-green;
+  }
+
+  .progress-bar-fill-amber {
+    @apply bg-status-amber;
+  }
+
+  .progress-bar-fill-red {
+    @apply bg-status-red;
+  }
+
+  .progress-bar-fill-blue {
+    @apply bg-pcl-blue-500;
+  }
+}
+
+@layer utilities {
+  /* Custom scrollbar for panels */
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: theme('colors.pcl-gray.300') transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: theme('colors.pcl-gray.300');
+    border-radius: 3px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background-color: theme('colors.pcl-gray.400');
+  }
+
+  /* Text gradient for headings */
+  .text-gradient-pcl {
+    background: linear-gradient(135deg, #003366 0%, #0066cc 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
